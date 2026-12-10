@@ -90,7 +90,7 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
 .academic-headshot.academic-initials{display:grid;place-items:center;background:#e8e6e1;color:#24366b;font-weight:700}
 .academic-headshot{display:block;width:3.25rem;height:3.25rem;flex:none;border-radius:.4rem;background-color:#e8e6e1;background-image:url("assets/academic-headshots-dec09.svg?v=registered-20261209");background-size:600% 700%;background-position:var(--photo-x) var(--photo-y);background-repeat:no-repeat}
 </style>
-<link rel="stylesheet" href="assets/editorial.css?v=2"></head><body class="editorial" data-view="home">
+<link rel="stylesheet" href="assets/editorial.css?v=3"></head><body class="editorial" data-view="home">
 <header class="site-header">
   <div class="masthead"><div class="wrap masthead-inner">
     <a class="masthead-brand" href="./" aria-label="URISE 2027 home">
@@ -468,8 +468,8 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
     const hash = document.body.dataset.view === 'workshops'
       ? '#workshops-' + day
       : '#' + days.find(section => section.dataset.day === day).id;
-    if (window.location.hash === hash) followProgrammeLink();
-    else window.location.hash = hash;
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+    followProgrammeLink({keepPosition: true});
   }));
   categoryButtons.forEach(button => button.addEventListener('click', () => {
     selectedCategory = button.dataset.category;
@@ -637,7 +637,7 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
     render();
   }
 
-  function followProgrammeLink() {
+  function followProgrammeLink({keepPosition = false, scrollToProgramme = false} = {}) {
     const hash = window.location.hash;
     let id = '';
     try { id = decodeURIComponent(hash.slice(1)); } catch { /* Fall back to the programme. */ }
@@ -659,8 +659,13 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
     filters.open = false;
     openProgramme(workshopDay ?? linkedDay?.dataset.day ?? (workshops ? 'pre' : '1'), workshops ? 'workshop' : 'all');
 
+    if (keepPosition) return;
     requestAnimationFrame(() => {
       if (window.location.hash !== hash) return;
+      if (scrollToProgramme) {
+        main.scrollIntoView();
+        return;
+      }
       if (workshopSeries || (linkedDay && target !== linkedDay) || (standalone && target !== standalone) || id === 'collaborators') {
         target.scrollIntoView();
       } else {
@@ -671,10 +676,12 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
 
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (link && link.hash === window.location.hash && !event.defaultPrevented &&
+    const scrollToProgramme = link?.classList.contains('programme-cta');
+    if (link && (scrollToProgramme || link.hash === window.location.hash) && !event.defaultPrevented &&
         !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      followProgrammeLink();
+      if (link.hash !== window.location.hash) window.history.pushState(null, '', link.hash);
+      followProgrammeLink({scrollToProgramme});
     }
   });
   followProgrammeLink();

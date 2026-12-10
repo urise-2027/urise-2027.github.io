@@ -120,7 +120,6 @@ body.editorial { background: var(--paper); color: var(--ink); }
 .workshops-label { display: none; }
 
 @media screen {
-  body[data-view]:not([data-view="home"]) :is(.editorial-hero, .culture-highlights),
   body[data-view]:not(:is([data-view="home"], [data-view="programme"], [data-view="workshops"])) :is(.programme-controls, .day),
   body[data-view]:not(:is([data-view="home"], [data-view="programme"])) #collaborators,
   body[data-view]:not([data-view="speakers"]) #speakers,
