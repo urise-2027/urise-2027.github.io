@@ -117,6 +117,23 @@ body.editorial { background: var(--paper); color: var(--ink); }
 .editorial.academic-page nav:not(.site-nav) a { background: transparent; border-color: #b88975; color: var(--accent); }
 .editorial.academic-page :is(input,button) { border-color: #ad8572; }
 
+.workshops-label { display: none; }
+
+@media screen {
+  body[data-view]:not([data-view="home"]) :is(.editorial-hero, .culture-highlights),
+  body[data-view]:not(:is([data-view="home"], [data-view="programme"], [data-view="workshops"])) :is(.programme-controls, .day),
+  body[data-view]:not(:is([data-view="home"], [data-view="programme"])) #collaborators,
+  body[data-view]:not([data-view="speakers"]) #speakers,
+  body[data-view]:not([data-view="participants"]) #participants,
+  body[data-view]:not([data-view="exhibitions"]) #exhibitions,
+  body[data-view]:not([data-view="volunteers"]) #volunteers,
+  body[data-view]:not([data-view="information"]) #information,
+  body[data-view]:not([data-view="workshops"]) #workshop-series,
+  body[data-view="workshops"] :is(.programme-label, .programme-categories, .academic-note, .programme-meta) { display: none; }
+
+  body[data-view="workshops"] .workshops-label { display: inline; }
+}
+
 @media (max-width: 900px) {
   .masthead .masthead-inner { gap: .4rem 1.3rem; }
   .editorial .site-nav { gap: .15rem 1.2rem; }
