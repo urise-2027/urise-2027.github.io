@@ -184,7 +184,7 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
 .invite-status:empty { margin: 0; }
 @media print { .participant-invite { display: none !important; } }
 </style>
-<link rel="stylesheet" href="assets/editorial.css?v=8"></head><body class="editorial" data-view="home">
+<link rel="stylesheet" href="assets/editorial.css?v=9"></head><body class="editorial" data-view="home">
 <header class="site-header masthead">
   <div class="wrap masthead-inner">
     <a class="masthead-brand" href="./" aria-label="URISE 2027 home">
@@ -200,6 +200,7 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
       <a href="#volunteers">Volunteers</a>
       <a href="#organising-committee">Team</a>
       <a href="#collaborators">Collaborators</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact Us</a>
     </nav>
   </div>
@@ -399,6 +400,31 @@ View the programme at https://urise-2027.github.io/</textarea>
 <div class="partner-card"><img src="assets/hast-o-neest-logo-v3.svg" alt="Hast-o-Neest Institute logo" style="display:block;width:auto;height:auto;max-width:100px;max-height:100px;object-fit:contain"></div>
 <div class="partner-card"><img src="assets/annar-space.svg" alt="Rumaan Art – Annar Space logo"></div>
 <div class="partner-card"><img src="assets/digitizing-folk-wisdom-project-iiui-33b7fa068a67.svg" alt="Digitizing Folk Wisdom Project, IIUI logo"></div></div></section>
+<section class="section about-section" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <div class="about-grid">
+    <article class="about-card">
+      <h3>About Lahore</h3>
+      <p>Lahore, the capital of Punjab, is home to the Walled City and Mughal landmarks including Lahore Fort and the Shalamar Gardens. These places offer a starting point for exploring the city’s architectural and cultural heritage.</p>
+      <a href="https://lahoredivision.punjab.gov.pk/divisionatglance_majorattractions_lahore">Explore Lahore</a>
+    </article>
+    <article class="about-card">
+      <h3>About SLA</h3>
+      <p>The School of Liberal Arts at the University of Management and Technology brings together literature, languages, philosophy, history and cultural studies. Its teaching encourages students to connect critical inquiry with questions facing their communities.</p>
+      <a href="https://sla.umt.edu.pk/About-SLA/Vision-Mission.aspx">Visit the School of Liberal Arts</a>
+    </article>
+    <article class="about-card">
+      <h3>About DELS</h3>
+      <p>UMT’s Department of English and Literary Studies brings local and global literary traditions into conversation through teaching and research. The department organises the symposium in collaboration with the Centre for Performing and Fine Arts.</p>
+      <a href="https://sla.umt.edu.pk/dels/home.aspx">Visit the Department of English and Literary Studies</a>
+    </article>
+    <article class="about-card">
+      <h3>About URISE</h3>
+      <p>The 2nd International URISE Symposium 2027 brings scholars, students, artists and cultural practitioners together at UMT Lahore. Its theme, <em>Texts, Tunes, and Textures</em>, explores how music, literature and fashion shape cultural expression.</p>
+      <a href="https://sla.umt.edu.pk/Conference/2nd-URISE-Symposium-2027/About-the-Symposium.aspx">Read the symposium concept note</a>
+    </article>
+  </div>
+</section>
 <section class="section contact-section" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Contact Us</h2>
   <p class="contact-intro">For help with registration, the programme or your visit, contact the URISE Symposium team.</p>
@@ -610,7 +636,7 @@ View the programme at https://urise-2027.github.io/</textarea>
   setMastheadHeight();
   new ResizeObserver(setMastheadHeight).observe(masthead);
   const filters = document.querySelector('.programme-filters');
-  const standaloneSections = '#speakers, #presenters, #organising-committee, #exhibitions, #volunteers, #collaborators, #contact, #information';
+  const standaloneSections = '#speakers, #presenters, #organising-committee, #exhibitions, #volunteers, #collaborators, #about, #contact, #information';
   const categories = document.querySelector('.programme-categories');
   const categoryButtons = [...categories.querySelectorAll('button')];
   const form = document.querySelector('.programme-search');

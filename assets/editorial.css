@@ -142,6 +142,7 @@ body.editorial { background: var(--paper); color: var(--ink); }
   body[data-view]:not([data-view="volunteers"]) #volunteers,
   body[data-view]:not([data-view="information"]) #information,
   body[data-view]:not([data-view="contact"]) #contact,
+  body[data-view]:not([data-view="about"]) #about,
   body[data-view]:not([data-view="workshops"]) #workshop-series,
   body[data-view="workshops"] :is(.programme-label, .programme-categories, .academic-note, .programme-meta) { display: none; }
 
@@ -294,4 +295,28 @@ body.editorial { background: var(--paper); color: var(--ink); }
 @media print {
   .contact-campus { background: transparent; color: var(--ink); border-color: var(--line); }
   .editorial :is(.contact-directions, .contact-campus-photo a) { color: var(--ink); border-color: var(--line); }
+}
+
+.editorial .about-section { margin-block: clamp(1rem, 3vw, 2rem) 0; }
+.editorial .about-section h2 { font-size: clamp(1.8rem, 3.5vw, 2.75rem); margin-bottom: 1rem; }
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.35rem);
+}
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: clamp(1rem, 2vw, 1.55rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: .4rem;
+  background: #fffaf4;
+}
+.about-card h3 { margin: 0; color: var(--ink); font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.22 var(--serif); }
+.about-card p { margin: 0; color: var(--muted); }
+.about-card a { align-self: flex-start; margin-top: auto; padding-top: .25rem; font-weight: 650; }
+@media (max-width: 680px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
 }
