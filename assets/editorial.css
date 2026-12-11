@@ -12,7 +12,7 @@
   --serif: Georgia, 'Times New Roman', serif;
 }
 
-html { scroll-padding-top: 1.25rem; }
+html { scroll-padding-top: calc(var(--masthead-height, 0px) + 1rem); }
 body.editorial { background: var(--paper); color: var(--ink); }
 .editorial .wrap { width: min(1280px, calc(100% - 2 * clamp(1.15rem, 5.7vw, 5.25rem))); max-width: none; margin-inline: auto; }
 .editorial h1, .editorial h2 { font-family: var(--serif); color: var(--ink); }
@@ -31,9 +31,9 @@ body.editorial { background: var(--paper); color: var(--ink); }
 .editorial .site-nav { display: flex; flex-wrap: wrap; gap: .5rem clamp(1rem, 3vw, 3.1rem); margin: 0; align-items: center; }
 .editorial .site-nav a { color: #fff; font-size: clamp(.9rem, 1.4vw, 1.15rem); font-weight: 620; padding: .6rem 0 .48rem; border: 0; border-radius: 0; border-bottom: 2px solid transparent; background: transparent; text-decoration: none; }
 .editorial .site-nav a:is(:hover, [aria-current]) { border-bottom-color: #f6c44e; color: #ffe39a; }
-.editorial .site-header :focus-visible { outline-color: #ffdc76; }
+.editorial :is(.site-header, .editorial-hero) :focus-visible { outline-color: #ffdc76; }
 
-.editorial-hero { position: relative; isolation: isolate; min-height: clamp(30.5rem, 38vw, 35.3rem); display: grid; align-items: center; background: #260a34; }
+.editorial-hero { position: relative; isolation: isolate; color: #fff; min-height: clamp(30.5rem, 38vw, 35.3rem); display: grid; align-items: center; background: #260a34; }
 .editorial-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #24072f 0%, #24072f79 38%, #24072f0a 72%); z-index: -1; pointer-events: none; }
 .editorial-hero .hero-content { position: relative; z-index: 1; }
 .hero-details { padding: clamp(2.2rem, 4vw, 3.65rem) 0; width: min(100%, 51rem); }
@@ -120,6 +120,8 @@ body.editorial { background: var(--paper); color: var(--ink); }
 .workshops-label { display: none; }
 
 @media screen {
+  .editorial .site-header.masthead { position: sticky; top: 0; z-index: 20; }
+  body[data-view]:not([data-view="home"]) #programme { min-block-size: 100vh; min-block-size: 100dvh; }
   body[data-view]:not(:is([data-view="home"], [data-view="programme"], [data-view="workshops"])) :is(.programme-controls, .day),
   body[data-view]:not(:is([data-view="home"], [data-view="programme"])) #collaborators,
   body[data-view]:not([data-view="speakers"]) #speakers,
