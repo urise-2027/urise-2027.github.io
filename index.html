@@ -94,6 +94,32 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
 .editorial .programme-cta.registration-cta:hover{background:#ffdc76;color:#201226}
 .editorial .programme-status{margin:0 0 .6rem;color:#ffdc76;font-size:.85rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
 @media print{.editorial .programme-status{color:#18233c}}
+
+#organising-committee .committee-person {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+}
+#organising-committee .committee-named-member {
+  list-style: none;
+  margin: .2rem 0 .35rem;
+}
+#organising-committee :is(.committee-person, .committee-named-member) > .committee-portrait {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: .35rem;
+  object-fit: cover;
+  object-position: center 30%;
+}
+#organising-committee .committee-initials {
+  background: var(--pale);
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 700;
+}
 </style>
 <link rel="stylesheet" href="assets/editorial.css?v=5"></head><body class="editorial" data-view="home">
 <header class="site-header masthead">
@@ -299,31 +325,31 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
     <caption>Symposium leadership</caption>
     <thead><tr><th scope="col">Role</th><th scope="col">Name</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Patron</th><td>Prof. Dr. Nadia Anwar</td></tr>
-      <tr><th scope="row">Chair</th><td>Dr. Bushra Siddiqui</td></tr>
-      <tr><th scope="row">Convener</th><td>Dr. Muhammad Numan</td></tr>
-      <tr><th scope="row">Co-Convener</th><td>Dr. Rahat Bashir</td></tr>
-      <tr><th scope="row">Coordinator, Creative Submissions and CEPFA Collaboration</th><td>Dr. Shazia Anwer</td></tr>
-      <tr><th scope="row">Coordinator, Logistics</th><td>Mr. Hafiz Muhammad Nawaz</td></tr>
+      <tr><th scope="row">Patron</th><td><div class="committee-person"><img class="committee-portrait" src="assets/nadia-anwar-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Prof. Dr. Nadia Anwar</span></div></td></tr>
+      <tr><th scope="row">Chair</th><td><div class="committee-person"><img class="committee-portrait" src="assets/bushra-siddiqui-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Bushra Siddiqui</span></div></td></tr>
+      <tr><th scope="row">Convener</th><td><div class="committee-person"><img class="committee-portrait" src="assets/muhammad-numan-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Muhammad Numan</span></div></td></tr>
+      <tr><th scope="row">Co-Convener</th><td><div class="committee-person"><img class="committee-portrait" src="assets/rahat-bashir-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Rahat Bashir</span></div></td></tr>
+      <tr><th scope="row">Coordinator, Creative Submissions and CEPFA Collaboration</th><td><div class="committee-person"><img class="committee-portrait" src="assets/chair-shazia-anwer.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Shazia Anwer</span></div></td></tr>
+      <tr><th scope="row">Coordinator, Logistics</th><td><div class="committee-person"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/Site/SLA/FileManager/2026/oct/14/hafiz%20nawaz.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Hafiz Muhammad Nawaz</span></div></td></tr>
     </tbody>
   </table>
   <table class="committee-table">
     <caption>Working committees</caption>
     <thead><tr><th scope="col">Committee</th><th scope="col">Members</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Abstract Review and Programme</th><td><ul><li>Dr. Bushra Siddiqui · Head</li><li>Dr. Shabbir Ahmad</li><li>Dr. Shazia Anwer</li></ul></td></tr>
-      <tr><th scope="row">Abstract Book Editorial</th><td><ul><li>Prof. Dr. Nadia Anwar</li><li>Dr. Muhammad Numan</li><li>Dr. Meilan He</li></ul></td></tr>
-      <tr><th scope="row">Registration and Participant Facilitation</th><td><ul><li>Ms. Amina Mahmood</li><li>Ms. Yasra Sani</li><li>Ms. Ayesha Ahmad</li><li>Mr. Usman Irshad</li><li>Mr. Sayyed Zeeshan Ali (CFL)</li><li>Selected DLC and DELS Student Council members</li></ul></td></tr>
-      <tr><th scope="row">Finance Committee</th><td><ul><li>Mr. Muhammad Farman</li><li>Mr. Sayyed Zeeshan Ali</li></ul></td></tr>
-      <tr><th scope="row">Food and Hospitality</th><td><ul><li>Ms. Minaam Butt</li><li>Mr. Turs Mohi Uddin</li></ul></td></tr>
-      <tr><th scope="row">Logistics and Venue Management</th><td><ul><li>Mr. Hafiz Muhammad Nawaz</li><li>Mr. Turs Mohi Uddin</li><li>Mr. Muhammad Hamzah Masood</li></ul></td></tr>
-      <tr><th scope="row">Website and Digital Programme</th><td><ul><li>Dr. Rahat Bashir</li><li>Ms. Sobia Sikandar</li></ul></td></tr>
-      <tr><th scope="row">Social Media and Publicity</th><td><ul><li>Ms. Kinza Iqbal</li><li>Ms. Iqra Yaqub</li><li>Mr. Shehzad Nabi</li><li>Mr. Imran Ali</li><li>SLA Student Council representatives from DLC and DELS</li></ul></td></tr>
-      <tr><th scope="row">Speaker Coordination and Protocol</th><td><ul><li>Dr. Muhammad Numan · Lead</li><li>Mr. Usama Nazeer · Speaker Liaison</li><li>Mr. Hafiz Muhammad Nawaz</li><li>Mr. Turs Mohi Uddin</li><li>Assigned ushers and marshals</li></ul></td></tr>
-      <tr><th scope="row">Discipline, Monitoring and Compliance</th><td><ul><li>Dr. Bushra Siddiqui · Lead and URISE Auditor</li><li>Mr. Hafiz Muhammad Nawaz</li><li>Mr. Muhammad Hamzah Masood</li><li>Assigned marshals, student volunteers and Student Council representatives</li></ul></td></tr>
-      <tr><th scope="row">Volunteer and Student Coordination</th><td><ul><li>Dr. Muhammad Numan · Committee Lead</li><li>Ms. Yasra Sani · Volunteer Lead of All Teams</li><li>DLC and DELS Student Council representatives</li><li>Registered URISE volunteers</li></ul></td></tr>
-      <tr><th scope="row">Symposium Secretariat and Internal Coordination</th><td><ul><li>Ms. Iqra Yaqub</li></ul></td></tr>
-      <tr><th scope="row">Musical Events</th><td><ul><li>Abdullah Farhatullah · Lead</li></ul></td></tr>
+      <tr><th scope="row">Abstract Review and Programme</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/bushra-siddiqui-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Bushra Siddiqui · Head</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/chair-shabbir-ahmad.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Shabbir Ahmad</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/chair-shazia-anwer.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Shazia Anwer</span></li></ul></td></tr>
+      <tr><th scope="row">Abstract Book Editorial</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/nadia-anwar-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Prof. Dr. Nadia Anwar</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/muhammad-numan-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Muhammad Numan</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/meilan-he-portrait.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Meilan He</span></li></ul></td></tr>
+      <tr><th scope="row">Registration and Participant Facilitation</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/638966415547482433748.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Ms. Amina Mahmood</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/yasra-sani-volunteer-lead.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Ms. Yasra Sani</span></li><li class="committee-person committee-named-member"><span class="committee-portrait committee-initials" aria-hidden="true">AA</span><span>Ms. Ayesha Ahmad</span></li><li class="committee-person committee-named-member"><span class="committee-portrait volunteer-photo" aria-hidden="true" style="--photo-x:28.57143%;--photo-y:33.33333%"></span><span>Mr. Usman Irshad</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/639255854619550579955.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Sayyed Zeeshan Ali (CFL)</span></li><li>Selected DLC and DELS Student Council members</li></ul></td></tr>
+      <tr><th scope="row">Finance Committee</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/639238542033902808390.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Muhammad Farman</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/639255854619550579955.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Sayyed Zeeshan Ali</span></li></ul></td></tr>
+      <tr><th scope="row">Food and Hospitality</th><td><ul><li class="committee-person committee-named-member"><span class="committee-portrait committee-initials" aria-hidden="true">MB</span><span>Ms. Minaam Butt</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/638883586298560226856.JPG" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Turs Mohi Uddin</span></li></ul></td></tr>
+      <tr><th scope="row">Logistics and Venue Management</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/Site/SLA/FileManager/2026/oct/14/hafiz%20nawaz.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Hafiz Muhammad Nawaz</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/638883586298560226856.JPG" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Turs Mohi Uddin</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/63891987920013511313.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Muhammad Hamzah Masood</span></li></ul></td></tr>
+      <tr><th scope="row">Website and Digital Programme</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/rahat-bashir-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Rahat Bashir</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/638883592277874606787.JPG" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Ms. Sobia Sikandar</span></li></ul></td></tr>
+      <tr><th scope="row">Social Media and Publicity</th><td><ul><li class="committee-person committee-named-member"><span class="committee-portrait committee-initials" aria-hidden="true">KI</span><span>Ms. Kinza Iqbal</span></li><li class="committee-person committee-named-member"><span class="committee-portrait committee-initials" aria-hidden="true">IY</span><span>Ms. Iqra Yaqub</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/638943097919869567986.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Shehzad Nabi</span></li><li class="committee-person committee-named-member"><span class="committee-portrait committee-initials" aria-hidden="true">IA</span><span>Mr. Imran Ali</span></li><li>SLA Student Council representatives from DLC and DELS</li></ul></td></tr>
+      <tr><th scope="row">Speaker Coordination and Protocol</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/muhammad-numan-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Muhammad Numan · Lead</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/638883613951055672105.JPG" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Usama Nazeer · Speaker Liaison</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/Site/SLA/FileManager/2026/oct/14/hafiz%20nawaz.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Hafiz Muhammad Nawaz</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/638883586298560226856.JPG" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Turs Mohi Uddin</span></li><li>Assigned ushers and marshals</li></ul></td></tr>
+      <tr><th scope="row">Discipline, Monitoring and Compliance</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/bushra-siddiqui-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Bushra Siddiqui · Lead and URISE Auditor</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/Site/SLA/FileManager/2026/oct/14/hafiz%20nawaz.jpg" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Hafiz Muhammad Nawaz</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="https://admin.umt.edu.pk/Media/UserProfile/63891987920013511313.png" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Mr. Muhammad Hamzah Masood</span></li><li>Assigned marshals, student volunteers and Student Council representatives</li></ul></td></tr>
+      <tr><th scope="row">Volunteer and Student Coordination</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/muhammad-numan-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Dr. Muhammad Numan · Committee Lead</span></li><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/yasra-sani-volunteer-lead.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Ms. Yasra Sani · Volunteer Lead of All Teams</span></li><li>DLC and DELS Student Council representatives</li><li>Registered URISE volunteers</li></ul></td></tr>
+      <tr><th scope="row">Symposium Secretariat and Internal Coordination</th><td><ul><li class="committee-person committee-named-member"><span class="committee-portrait committee-initials" aria-hidden="true">IY</span><span>Ms. Iqra Yaqub</span></li></ul></td></tr>
+      <tr><th scope="row">Musical Events</th><td><ul><li class="committee-person committee-named-member"><img class="committee-portrait" src="assets/abdullah-farhatullah-portrait.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Abdullah Farhatullah · Lead</span></li></ul></td></tr>
     </tbody>
   </table>
 </section>
