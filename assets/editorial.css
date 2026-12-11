@@ -82,7 +82,18 @@ body.editorial { background: var(--paper); color: var(--ink); }
 .editorial .programme-categories { margin-bottom: .85rem; gap: .45rem; }
 .editorial .programme-categories button { padding: .38rem .72rem; font-size: .88rem; }
 .editorial .participant-directory { border-color: var(--line); background: #fffaf4; border-radius: .42rem; margin: .4rem 0 .9rem; }
-.editorial .participant-directory summary { padding: .65rem 0; }
+.editorial .participant-directory { padding: clamp(.9rem, 3vw, 1.65rem); }
+.presenter-session { display: block; margin-top: .35rem; font-size: .84rem; }
+.committee-table { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.6rem; background: #fffaf4; }
+.committee-table caption { padding: .35rem 0 .55rem; text-align: left; font: 700 1.3rem/1.3 var(--serif); }
+.committee-table :is(th, td) { padding: .7rem clamp(.5rem, 1.5vw, 1rem); border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.committee-table thead th { background: var(--pale); }
+.committee-table tbody th { width: 34%; }
+.committee-table ul { padding-inline-start: 1.15rem; margin: 0; }
+.volunteer-lead { display: flex; align-items: center; gap: .85rem; margin-top: .9rem; padding: .8rem 1rem; border-inline-start: 4px solid var(--accent); background: #fffaf4; }
+.volunteer-lead img { flex: none; object-fit: cover; }
+.volunteer-lead :is(strong, span) { display: block; }
+.volunteer-lead span { color: var(--muted); }
 .editorial .academic-note { margin: 0 0 1.1rem; }
 .editorial .day h2, .editorial .section h2 { font-weight: 700; margin: 1.4rem 0 .4rem; }
 .editorial .day h2 { margin-top: .85rem; }
@@ -125,7 +136,8 @@ body.editorial { background: var(--paper); color: var(--ink); }
   body[data-view]:not(:is([data-view="home"], [data-view="programme"], [data-view="workshops"])) :is(.programme-controls, .day),
   body[data-view]:not(:is([data-view="home"], [data-view="programme"])) #collaborators,
   body[data-view]:not([data-view="speakers"]) #speakers,
-  body[data-view]:not([data-view="participants"]) #participants,
+  body[data-view]:not([data-view="presenters"]) #presenters,
+  body[data-view]:not([data-view="organising-committee"]) #organising-committee,
   body[data-view]:not([data-view="exhibitions"]) #exhibitions,
   body[data-view]:not([data-view="volunteers"]) #volunteers,
   body[data-view]:not([data-view="information"]) #information,
