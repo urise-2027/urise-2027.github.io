@@ -208,18 +208,34 @@ body.editorial { background: var(--paper); color: var(--ink); }
   border-radius: .45rem;
 }
 .contact-methods { background: #fffaf4; }
-.contact-methods > div + div {
-  margin-top: .85rem;
-  padding-top: .85rem;
+.contact-profile {
+  display: grid;
+  grid-template-columns: clamp(3.8rem, 8vw, 7rem) minmax(0, 1fr);
+  gap: clamp(.65rem, 2vw, 1.15rem);
+  align-items: start;
+}
+.contact-profile img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: .36rem;
+  background: var(--pale);
+}
+.contact-profile h3 {
+  margin: 0 0 .25rem;
+  font: 700 clamp(1.25rem, 2.5vw, 1.9rem)/1.16 var(--serif);
+}
+.contact-role { margin: 0 0 .5rem; color: var(--accent); font-size: .93rem; font-weight: 700; }
+.contact-affiliation { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.42; }
+.contact-channels { margin: 1rem 0 0; }
+.contact-channels > div {
+  padding-top: .6rem;
   border-top: 1px solid var(--line);
 }
-.contact-methods dt { font-weight: 720; }
-.contact-methods dt span {
-  display: block;
-  color: var(--muted);
-  font-size: .9rem;
-  font-weight: 400;
-}
+.contact-channels > div + div { margin-top: .45rem; }
+.contact-channels dt { font-weight: 720; }
 .contact-methods dd { margin: .15rem 0 0; }
 .contact-methods dd a {
   display: inline-flex;
@@ -241,7 +257,13 @@ body.editorial { background: var(--paper); color: var(--ink); }
   color: inherit;
   font: 700 clamp(1.25rem, 2.2vw, 1.7rem)/1.2 var(--serif);
 }
-.contact-campus address { margin-bottom: 1.1rem; font-style: normal; line-height: 1.65; }
+.contact-campus-photo { width: 100%; margin: 0 0 .85rem; }
+.contact-campus-photo img { display: block; width: 100%; height: auto; border-radius: .3rem; }
+.contact-campus-photo figcaption { margin-top: .3rem; font-size: .75rem; }
+.editorial .contact-campus-photo a { color: #ffe39a; }
+.editorial .contact-campus-photo a:focus-visible { outline-color: #ffe39a; }
+.contact-campus address { margin-bottom: .65rem; font-style: normal; line-height: 1.55; }
+.contact-office { margin: 0 0 1rem; line-height: 1.45; }
 .editorial .contact-directions {
   display: inline-flex;
   align-items: center;
@@ -271,5 +293,5 @@ body.editorial { background: var(--paper); color: var(--ink); }
 
 @media print {
   .contact-campus { background: transparent; color: var(--ink); border-color: var(--line); }
-  .editorial .contact-directions { color: var(--ink); border-color: var(--line); }
+  .editorial :is(.contact-directions, .contact-campus-photo a) { color: var(--ink); border-color: var(--line); }
 }
