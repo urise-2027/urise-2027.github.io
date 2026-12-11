@@ -120,6 +120,69 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
   font-size: .75rem;
   font-weight: 700;
 }
+.editorial .hero-actions .invite-toggle {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  padding: .64rem 1rem;
+  background: transparent;
+  border-color: #f9e6f7a3;
+  color: #fff7fd;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.editorial .hero-actions .invite-toggle:hover {
+  border-color: #ffe39a;
+  color: #ffe39a;
+}
+.participant-invite { max-width: 100%; min-width: 0; }
+.participant-invite[open] { flex: 1 0 100%; }
+.invite-panel {
+  width: min(100%, 30rem);
+  margin-top: .7rem;
+  padding: .9rem;
+  border-radius: .55rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.invite-panel label { display: block; margin: 0 0 .35rem; font-weight: 700; }
+.invite-panel textarea {
+  display: block;
+  width: 100%;
+  padding: .6rem;
+  border: 1px solid #ac8b7e;
+  border-radius: .28rem;
+  background: #fffaf4;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.invite-actions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .65rem;
+}
+.editorial .invite-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+  border: 1px solid #ac8b7e;
+  border-radius: .28rem;
+  background: #fffaf4;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.editorial .invite-actions :is(a, button):hover { background: var(--pale); text-decoration: underline; }
+.invite-panel :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.invite-status { margin: .5rem 0 0; color: var(--muted); font-size: .9rem; }
+.invite-status:empty { margin: 0; }
+@media print { .participant-invite { display: none !important; } }
 </style>
 <link rel="stylesheet" href="assets/editorial.css?v=7"></head><body class="editorial" data-view="home">
 <header class="site-header masthead">
@@ -151,6 +214,21 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
       <div class="hero-actions">
         <a class="programme-cta" href="#programme">Explore programme</a>
         <a class="programme-cta registration-cta" href="https://bit.ly/urise2027" target="_blank" rel="noopener">Register as Participant</a>
+        <details class="participant-invite" id="participant-invite">
+          <summary class="programme-cta invite-toggle">Invite a Friend or Colleague</summary>
+          <div class="invite-panel">
+            <label for="invitation-message">Invitation message</label>
+            <textarea id="invitation-message" rows="5" readonly>Join me at the 2nd International URISE Symposium at UMT Lahore from 5–7 January 2027. You’re invited to attend as a participant.
+
+View the programme at https://urise-2027.github.io/</textarea>
+            <div class="invite-actions" hidden>
+              <a id="invite-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a id="invite-email">Email</a>
+              <button type="button" id="invite-copy">Copy invitation</button>
+            </div>
+            <p class="invite-status" role="status"></p>
+          </div>
+        </details>
       </div>
     </div></div>
     <img class="hero-art" src="assets/urise-cultural-hero.jpg?v=2cd8b9c5ce" alt="" width="1550" height="689" fetchpriority="high" decoding="async">
@@ -478,6 +556,25 @@ main .event[hidden],main .partner-card[hidden],main section[hidden]{display:none
 </main><footer class="footer"><div class="wrap">2nd International URISE Symposium 2027 · Programme coordination: Dr. Muhammad Numan, Convener · DELS, SLA, UMT Lahore · In collaboration with CEPFA, SLA, UMT. · <a href="#organising-committee">Organising Committee</a> · <a href="#information">Information</a></div></footer>
 <script>
 (() => {
+  const invitation = document.getElementById('participant-invite');
+  const invitationMessage = invitation.querySelector('#invitation-message');
+  const shareText = encodeURIComponent(invitationMessage.value);
+  invitation.querySelector('#invite-whatsapp').href = 'https://wa.me/?text=' + shareText;
+  invitation.querySelector('#invite-email').href =
+    'mailto:?subject=' + encodeURIComponent('Join me at URISE Symposium 2027') + '&body=' + shareText;
+  invitation.querySelector('#invite-copy').addEventListener('click', async () => {
+    const status = invitation.querySelector('.invite-status');
+    try {
+      await navigator.clipboard.writeText(invitationMessage.value);
+      status.textContent = 'Invitation copied.';
+    } catch {
+      invitationMessage.focus();
+      invitationMessage.select();
+      status.textContent = 'Copy the selected invitation.';
+    }
+  });
+  invitation.querySelector('.invite-actions').hidden = false;
+
   const buttons = [...document.querySelectorAll('.tabs button[data-day]')];
   const days = [...document.querySelectorAll('section.day')];
   const main = document.getElementById('programme');
