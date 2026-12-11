@@ -28,8 +28,8 @@ body.editorial { background: var(--paper); color: var(--ink); }
 .masthead-brand .sla-mark { width: clamp(8.4rem, 13.5vw, 12.4rem); height: auto; }
 .masthead-brand .urise-mark { height: clamp(3.65rem, 6.15vw, 5.6rem); max-width: 6rem; }
 .masthead-brand .mark-divider { height: 4.1rem; width: 1px; background: #766a91; }
-.editorial .site-nav { display: flex; flex-wrap: wrap; gap: .5rem clamp(1rem, 3vw, 3.1rem); margin: 0; align-items: center; }
-.editorial .site-nav a { color: #fff; font-size: clamp(.9rem, 1.4vw, 1.15rem); font-weight: 620; padding: .6rem 0 .48rem; border: 0; border-radius: 0; border-bottom: 2px solid transparent; background: transparent; text-decoration: none; }
+.editorial .site-nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(.8rem, 1.65vw, 1.55rem); margin: 0; align-items: center; }
+.editorial .site-nav a { color: #fff; font-size: clamp(.9rem, 1.35vw, 1.05rem); font-weight: 620; white-space: nowrap; padding: .6rem 0 .48rem; border: 0; border-radius: 0; border-bottom: 2px solid transparent; background: transparent; text-decoration: none; }
 .editorial .site-nav a:is(:hover, [aria-current]) { border-bottom-color: #f6c44e; color: #ffe39a; }
 .editorial :is(.site-header, .editorial-hero) :focus-visible { outline-color: #ffdc76; }
 
@@ -134,13 +134,14 @@ body.editorial { background: var(--paper); color: var(--ink); }
   .editorial .site-header.masthead { position: sticky; top: 0; z-index: 20; }
   body[data-view]:not([data-view="home"]) #programme { min-block-size: 100vh; min-block-size: 100dvh; }
   body[data-view]:not(:is([data-view="home"], [data-view="programme"], [data-view="workshops"])) :is(.programme-controls, .day),
-  body[data-view]:not(:is([data-view="home"], [data-view="programme"])) #collaborators,
+  body[data-view]:not(:is([data-view="home"], [data-view="programme"], [data-view="collaborators"])) #collaborators,
   body[data-view]:not([data-view="speakers"]) #speakers,
   body[data-view]:not([data-view="presenters"]) #presenters,
   body[data-view]:not([data-view="organising-committee"]) #organising-committee,
   body[data-view]:not([data-view="exhibitions"]) #exhibitions,
   body[data-view]:not([data-view="volunteers"]) #volunteers,
   body[data-view]:not([data-view="information"]) #information,
+  body[data-view]:not([data-view="contact"]) #contact,
   body[data-view]:not([data-view="workshops"]) #workshop-series,
   body[data-view="workshops"] :is(.programme-label, .programme-categories, .academic-note, .programme-meta) { display: none; }
 
