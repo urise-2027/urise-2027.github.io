@@ -1,0 +1,84 @@
+.parallel-programme-block {
+  margin: 1rem 0;
+  padding: .85rem;
+  border: 1px solid var(--line, #dbe3f4);
+  border-radius: .85rem;
+  background: #edf3fc;
+}
+
+.parallel-programme-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .2rem .75rem;
+  margin: 0 0 .65rem;
+  color: #152d50;
+}
+
+.parallel-programme-heading span {
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.parallel-programme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: .65rem;
+}
+
+.parallel-programme-grid > .event,
+.parallel-programme-grid > .event.with-logo {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .45rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.parallel-programme-grid .event-logo {
+  justify-self: start;
+  width: min(132px, 100%);
+  min-height: 48px;
+}
+
+.parallel-programme-grid .event-logo img { max-height: 62px; }
+
+.parallel-overlaps {
+  margin-top: .65rem;
+  border-top: 1px solid var(--line, #dbe3f4);
+  padding-top: .45rem;
+  font-size: .87rem;
+}
+
+.parallel-overlaps summary,
+.parallel-presentations summary {
+  color: #17457f;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.parallel-presentations { margin-top: .6rem; }
+
+.parallel-overlaps ul { margin: .45rem 0 0; padding-left: 1.2rem; }
+.parallel-overlaps li + li { margin-top: .35rem; }
+.parallel-overlaps a { overflow-wrap: anywhere; }
+.parallel-overlaps li span { display: block; color: #465974; }
+
+.parallel-programme-block[hidden],
+.parallel-programme-grid > .event[hidden],
+.parallel-overlaps[hidden],
+.parallel-overlaps li[hidden],
+.parallel-programme-flat .parallel-programme-heading { display: none !important; }
+
+.parallel-programme-flat { display: contents; }
+.parallel-programme-flat > .parallel-programme-grid { display: contents; }
+.parallel-programme-flat .event { margin: .65rem 0; }
+
+@media print {
+  .parallel-programme-block { background: none; padding: 0; border: 0; }
+  .parallel-programme-heading { break-after: avoid; }
+  .parallel-programme-grid { display: block; }
+  .parallel-programme-grid > .event { margin-bottom: .5rem; break-inside: avoid; }
+  .parallel-overlaps,
+  .parallel-presentations > summary { display: none; }
+}
