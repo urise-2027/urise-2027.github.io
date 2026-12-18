@@ -41,6 +41,8 @@ h2{color:#183b83}.event{box-shadow:0 3px 13px rgba(19,57,115,.045)}
 .partner-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
 .partner-card{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;display:flex;align-items:center;justify-content:center;min-height:150px;text-align:center}
 .partner-card img{display:block;max-width:100%;max-height:100px;width:auto;height:auto;object-fit:contain}
+.partner-card-with-activities{flex-direction:column;gap:.65rem}
+.partner-activities{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;font-size:.875rem}
 .notice,main>.section:last-of-type{display:none}
 @media(max-width:900px){.partner-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.event.with-logo{grid-template-columns:1fr}.event-logo,.speaker-photo{justify-self:start;width:min(210px,100%)}.partner-grid{grid-template-columns:1fr}}
@@ -403,7 +405,13 @@ View the programme at https://urise-2027.github.io/</textarea>
 
 <div class="partner-card"><img src="assets/dnd-logo.svg" alt="DND logo"></div>
 <div class="partner-card"><img src="assets/punjabi-parchar-32466b8f1036.svg" alt="Punjabi Parchar logo"></div>
-<div class="partner-card"><img src="assets/punjabi-youthful-art.svg" alt="Punjabi Youthful Art (PYA) logo"></div>
+<div class="partner-card partner-card-with-activities">
+  <img src="assets/punjabi-youthful-art.svg" alt="Punjabi Youthful Art (PYA) logo">
+  <ul class="partner-activities" aria-label="Punjabi Youthful Art programme activities">
+    <li><a href="#understanding-the-craft-of-acting">Understanding the Craft of Acting</a></li>
+    <li><a href="#sohnni-mahival-performance"><em>Sohnni Mahival</em></a></li>
+  </ul>
+</div>
 <div class="partner-card"><img src="assets/the-literary-archive.svg" alt="The Literary Archive (TLA) logo"></div>
 
 <div class="partner-card"><img src="assets/alkitab-e0c3f17963e6.svg" alt="Alkitab logo"></div>
