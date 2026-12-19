@@ -838,6 +838,7 @@ View the programme at https://urise-2027.github.io/</textarea>
     'muhammad shahrukh asghar': 'MPhil Scholar, Forman Christian College (A Chartered University), Lahore',
     'sobia ilyas': 'University of Management and Technology, Lahore',
     'sundas bakhtawar': 'University of Home Economics, Lahore',
+    'syed muhammad ali': 'FAU Erlangen, Germany',
     'syeda rida zahra': 'Government College University, Lahore',
     'syeda umme habiba': 'Minhaj College for Women',
     'tazeen fatima': 'University of Management and Technology, Lahore',
@@ -854,17 +855,17 @@ View the programme at https://urise-2027.github.io/</textarea>
   const presenterGrid = directory.querySelector('.participant-grid');
   const people = new Map();
 
-  function recordPresenter(author, headshot, session) {
+  function recordPresenter(author, headshot, session, paper = '') {
     const name = author.trim().replace(/[,;]$/, '');
     if (!name) return;
     const key = normalize(name);
     if (!people.has(key)) {
       const affiliation = affiliations[key] ?? '';
-      people.set(key, {name, affiliation, headshot, sessions: new Map(), keywords: normalize(name + ' ' + affiliation)});
+      people.set(key, {name, affiliation, headshot, paper, sessions: new Map(), keywords: normalize(name + ' ' + affiliation)});
     }
     const person = people.get(key);
     if (!person.headshot && headshot) person.headshot = headshot;
-    person.sessions.set(session.id, session.querySelector('.evtitle').textContent.trim());
+    if (session) person.sessions.set(session.id, session.querySelector('.evtitle').textContent.trim());
   }
 
   for (const item of document.querySelectorAll('.day .academic-participants > li')) {
@@ -882,6 +883,7 @@ View the programme at https://urise-2027.github.io/</textarea>
       for (const author of authorsText.split(/[,;]/)) recordPresenter(author, null, session);
     }
   }
+  recordPresenter('Syed Muhammad Ali', null, null, 'The Grammar of Feminist Resistance: The Shouting Peripheries');
   const directoryEntries = [...people.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
   function presenterCard(person) {
@@ -906,6 +908,12 @@ View the programme at https://urise-2027.github.io/</textarea>
       affiliation.className = 'participant-affiliation';
       affiliation.textContent = person.affiliation;
       details.append(affiliation);
+    }
+    if (person.paper) {
+      const paper = document.createElement('span');
+      paper.className = 'participant-affiliation';
+      paper.textContent = person.paper;
+      details.append(paper);
     }
     for (const [id, title] of person.sessions) {
       const link = document.createElement('a');
