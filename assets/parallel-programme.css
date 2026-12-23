@@ -50,14 +50,94 @@
   font-size: .87rem;
 }
 
-.parallel-overlaps summary,
-.parallel-presentations summary {
+.parallel-overlaps summary {
   color: #17457f;
   font-weight: 600;
   cursor: pointer;
 }
 
 .parallel-presentations { margin-top: .6rem; }
+
+.event .parallel-presentations > summary,
+.event .session-volunteers > summary {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  cursor: pointer;
+}
+
+.event .parallel-presentations > summary {
+  min-height: 44px;
+  padding: .55rem .75rem;
+  background: #17366d;
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.event .parallel-presentations > summary:hover {
+  background: #10274f;
+}
+
+.event > div > .session-volunteers {
+  margin-top: .5rem;
+}
+
+.event .session-volunteers > summary {
+  min-height: 32px;
+  padding: .27rem .52rem;
+  border-color: #a0b3ce;
+  background: transparent;
+  color: #17366d;
+  font-size: .8125rem;
+  line-height: 1.35;
+}
+
+.event .session-volunteers > summary:hover {
+  background: #e4edff;
+}
+
+.event .parallel-presentations > summary:focus-visible,
+.event .session-volunteers > summary:focus-visible {
+  outline: 2px solid #17366d;
+  outline-offset: 3px;
+}
+
+.session-volunteer-roles {
+  display: grid;
+  gap: .38rem;
+  margin: .5rem 0 0;
+  padding: .15rem 0 .15rem .65rem;
+  border-inline-start: 2px solid #a0b3ce;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.session-volunteer-roles > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .5rem;
+  align-items: baseline;
+}
+
+.session-volunteer-roles dt {
+  color: #17366d;
+  font-weight: 700;
+}
+
+.session-volunteer-roles dd {
+  flex: 1 1 9rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.session-volunteer-roles abbr {
+  text-decoration: none;
+}
 
 .parallel-overlaps ul { margin: .45rem 0 0; padding-left: 1.2rem; }
 .parallel-overlaps li + li { margin-top: .35rem; }
