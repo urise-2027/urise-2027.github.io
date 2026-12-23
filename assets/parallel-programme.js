@@ -423,6 +423,25 @@
     marker.remove();
   }
 
+  function addSiteVisitCounter() {
+    if (!document.getElementById('programme') || !document.getElementById('volunteers')) return;
+    const footer = document.querySelector('footer.footer > .wrap');
+    if (!footer || footer.querySelector('.site-visit-counter')) return;
+
+    const counter = document.createElement('img');
+    counter.className = 'site-visit-counter';
+    counter.alt = 'Site visits counter';
+    counter.height = 20;
+    counter.hidden = true;
+    counter.decoding = 'async';
+    counter.referrerPolicy = 'no-referrer';
+    counter.addEventListener('load', () => { counter.hidden = false; }, { once: true });
+    footer.append(counter);
+    counter.src = 'https://hits.sh/urise-2027.github.io.svg?label=Site%20visits&style=flat-square&color=266c61';
+  }
+
+  addSiteVisitCounter();
+
   for (const day of document.querySelectorAll(daySelector)) {
     groupVolunteers(day);
     let run = [];

@@ -154,11 +154,19 @@
 .parallel-programme-flat > .parallel-programme-grid { display: contents; }
 .parallel-programme-flat .event { margin: .65rem 0; }
 
+.footer .site-visit-counter:not([hidden]) {
+  display: block;
+  height: 20px;
+  width: auto;
+  margin-block-start: .65rem;
+}
+
 @media print {
   .parallel-programme-block { background: none; padding: 0; border: 0; }
   .parallel-programme-heading { break-after: avoid; }
   .parallel-programme-grid { display: block; }
   .parallel-programme-grid > .event { margin-bottom: .5rem; break-inside: avoid; }
   .parallel-overlaps,
+  .footer .site-visit-counter:not([hidden]),
   .parallel-presentations > summary { display: none; }
 }
