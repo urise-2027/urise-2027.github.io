@@ -60,6 +60,7 @@
     if (!list || list.children.length < 4) return;
     const details = document.createElement('details');
     details.className = 'parallel-presentations';
+    details.open = event.node.hasAttribute('data-keep-presentations-open');
     const summary = document.createElement('summary');
     summary.textContent = `Presentations (${list.children.length})`;
     list.before(details);
