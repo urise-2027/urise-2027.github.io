@@ -442,8 +442,176 @@
 
   addSiteVisitCounter();
 
+  function addVolunteerSearch() {
+    const directory = document.getElementById('volunteers');
+    const form = directory?.querySelector('#attendee-volunteer-search');
+    if (!form) return;
+
+    const input = form.querySelector('input');
+    const clear = form.querySelector('button');
+    const status = form.querySelector('[role="status"]');
+    const normalizeName = name => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    const teams = [...directory.querySelectorAll('.volunteer-team')].map(team => ({
+      team,
+      people: [...team.querySelectorAll('.volunteer-card')].map(card => ({
+        card,
+        name: normalizeName(card.querySelector('.volunteer-person strong')?.textContent ?? ''),
+      })),
+    }));
+    function update() {
+      const words = normalizeName(input.value).split(/\s+/);
+      let total = 0;
+      for (const { team, people } of teams) {
+        const matches = people.filter(({ card, name }) => {
+          card.hidden = !words.every(word => name.includes(word));
+          return !card.hidden;
+        }).length;
+        total += matches;
+        team.hidden = matches === 0;
+      }
+      clear.hidden = !input.value;
+      status.textContent = !input.value ? '' : total
+        ? `${total} volunteer${total === 1 ? '' : 's'} found.`
+        : 'No volunteers found. Try a different spelling or use a team link.';
+    }
+    function reset() {
+      input.value = '';
+      update();
+    }
+    form.addEventListener('submit', event => event.preventDefault());
+    input.addEventListener('input', update);
+    clear.addEventListener('click', () => {
+      reset();
+      input.focus();
+    });
+    directory.querySelector('.volunteer-team-nav')?.addEventListener('click', reset);
+    form.hidden = false;
+  }
+
+  function venueGuideFor(details) {
+    const venue = [...details.querySelectorAll(':scope > .speaker strong')]
+      .find(heading => /^venue:?$/i.test(heading.textContent.trim()))?.parentElement;
+    if (venue && !/zaman mosque/i.test(venue.textContent)) return venue;
+    return [...details.querySelectorAll(':scope > .status')]
+      .find(status => /\broom\s+\d[A-Z]-\d+/i.test(status.textContent));
+  }
+
+  function addAttendeeSessionLinks(day) {
+    for (const node of day.querySelectorAll('.event')) {
+      const details = node.children[1];
+      const title = details?.querySelector('.evtitle')?.textContent.trim();
+      if (!title || setupTitle.test(title)) continue;
+      const id = anchorFor({ node, title, start: readEvent(node)?.start ?? 0 }, day);
+      const venue = venueGuideFor(details);
+      if (venue) {
+        const text = venue.textContent;
+        const target = /\b(?:HS Hall|Hakeem Saeed Hall)\b/i.test(text) ? 'venue-hs-hall'
+          : /Saleem Asghar Hall/i.test(text) ? 'venue-saleem-asghar'
+          : /UMT Arena/i.test(text) ? 'venue-arena'
+          : 'venue-rooms';
+        const link = document.createElement('a');
+        link.className = 'attendee-venue-link';
+        link.href = '#' + target;
+        link.textContent = 'Venue guide';
+        venue.append(' ', link);
+        venue.classList.add('attendee-event-venue');
+        const titleNode = details.querySelector(':scope > .evtitle');
+        if (titleNode) titleNode.after(venue);
+      }
+
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'attendee-share';
+      share.textContent = 'Copy session link';
+      share.setAttribute('aria-label', 'Copy session link for ' + title);
+      const result = document.createElement('span');
+      result.className = 'attendee-share-status';
+      result.setAttribute('role', 'status');
+      share.addEventListener('click', async () => {
+        const url = new URL(location.pathname, location.origin);
+        url.hash = id;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          result.textContent = 'Link copied.';
+        } catch {
+          let input = details.querySelector('.attendee-share-link');
+          if (!input) {
+            input = document.createElement('input');
+            input.className = 'attendee-share-link';
+            input.readOnly = true;
+            input.setAttribute('aria-label', 'Session link');
+            result.after(input);
+          }
+          input.value = url.href;
+          input.select();
+          result.textContent = 'Copy the selected link.';
+        }
+      });
+      details.append(share, result);
+    }
+  }
+
+  function startLiveProgramme() {
+    const panel = document.getElementById('attendee-live');
+    if (!panel) return;
+    const days = new Map([
+      ['2027-01-04', 'pre-symposium'], ['2027-01-05', 'day-1'],
+      ['2027-01-06', 'day-2'], ['2027-01-07', 'day-3'],
+    ]);
+    const clock = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Karachi', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    });
+    const dateLabel = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Karachi', weekday: 'long', day: 'numeric', month: 'long',
+    });
+    function showSessions(container, sessions, empty) {
+      if (!sessions.length) {
+        container.textContent = empty;
+        return;
+      }
+      const list = document.createElement('ul');
+      for (const {node, title, start, end} of sessions) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '#' + node.id;
+        link.textContent = title;
+        const time = document.createElement('span');
+        time.textContent = formatRange(start, end) + ' · ';
+        item.append(time, link);
+        list.append(item);
+      }
+      container.replaceChildren(list);
+    }
+    function update() {
+      const instant = new Date();
+      const local = Object.fromEntries(clock.formatToParts(instant).map(({type, value}) => [type, value]));
+      const day = document.getElementById(days.get(`${local.year}-${local.month}-${local.day}`) ?? '');
+      panel.hidden = !day;
+      if (!day) return;
+      const currentMinute = Number(local.hour) * 60 + Number(local.minute);
+      const sessions = [...day.querySelectorAll('.event[id]')].map(readEvent)
+        .filter(session => session?.session).sort((a, b) => a.start - b.start);
+      const now = sessions.filter(({start, end}) => start <= currentMinute && currentMinute < end);
+      const next = sessions.find(({start}) => start > currentMinute);
+      const upcoming = next ? sessions.filter(({start}) => start === next.start) : [];
+      panel.querySelector('#attendee-live-date').textContent = dateLabel.format(instant) + ' · Lahore time (PKT)';
+      showSessions(panel.querySelector('#attendee-now'), now, 'No timed sessions are scheduled at the moment.');
+      showSessions(panel.querySelector('#attendee-next'), upcoming, 'No further timed sessions are scheduled today.');
+    }
+    update();
+    setInterval(update, 60_000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) update();
+    });
+  }
+
+  const attendeeTools = Boolean(document.getElementById('attendee-live'));
+  addVolunteerSearch();
+
   for (const day of document.querySelectorAll(daySelector)) {
     groupVolunteers(day);
+    if (attendeeTools) addAttendeeSessionLinks(day);
     let run = [];
     for (const child of [...day.children]) {
       const event = child.classList.contains('event') ? readEvent(child) : null;
@@ -457,6 +625,8 @@
     // Non-parallel lists remain expanded, with the same disclosure control.
     day.querySelectorAll('.event').forEach(node => addPresentationsControl(node, true));
   }
+
+  if (attendeeTools) startLiveProgramme();
 
   if (presentationLists.length) {
     revealPresentation(location.hash);

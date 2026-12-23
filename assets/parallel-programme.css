@@ -161,6 +161,126 @@
   margin-block-start: .65rem;
 }
 
+.attendee-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.15rem;
+  margin-block: 1rem;
+}
+
+.attendee-guide-section {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 1.25rem;
+  padding-block-start: .8rem;
+  scroll-margin-top: calc(var(--masthead-height, 0px) + 1rem);
+}
+
+.attendee-guide-section address { font-style: normal; }
+.attendee-venues > div {
+  padding-block: .55rem;
+  scroll-margin-top: calc(var(--masthead-height, 0px) + 1rem);
+}
+.attendee-venues dt { font-weight: 700; }
+.attendee-venues dd { margin-inline-start: 0; }
+
+.attendee-registration-grid,
+.attendee-live-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+}
+
+.attendee-registration,
+.attendee-live {
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  padding: .9rem 1rem;
+}
+.attendee-registration { display: flex; flex-direction: column; align-items: flex-start; }
+.attendee-registration h4,
+.attendee-live h2,
+.attendee-live h3 { margin-block: 0 .45rem; }
+.attendee-registration p:first-of-type { margin-block-start: 0; }
+.attendee-registration .attendee-action { margin-block-start: auto; }
+.attendee-registration-deadline { padding: .65rem .85rem; background: #f3e6db; }
+
+.editorial a.attendee-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .4rem .9rem;
+  background: #842f21;
+  color: #fff;
+  border-radius: .5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.editorial a.attendee-action:hover { background: #632418; }
+.editorial a.attendee-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.attendee-change-log {
+  padding: .55rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  margin-block: .55rem;
+}
+.attendee-change-log summary,
+.attendee-guide-section > summary { cursor: pointer; font-weight: 700; }
+.attendee-change-log ul { margin-block: .55rem .2rem; padding-inline-start: 1.35rem; }
+.attendee-volunteer-access { margin-block: .75rem; }
+.attendee-volunteer-access p { margin-top: .35rem; }
+.volunteer-directory #attendee-volunteer-search { margin-block: .65rem 1rem; }
+.volunteer-directory [hidden] { display: none !important; }
+
+body[data-view]:not(:is([data-view="home"], [data-view="programme"], [data-view="workshops"]))
+  :is(.attendee-day-picker, .attendee-live) { display: none; }
+.attendee-day-picker { margin-block: .4rem .85rem; }
+.attendee-live { margin-block: .9rem; background: #f7eee5; }
+.attendee-live p { margin-block: 0 .75rem; }
+.attendee-live ul { padding-inline-start: 1.1rem; margin-block: .35rem; }
+.attendee-live li + li { margin-block-start: .4rem; }
+.attendee-event-venue { margin-block: .18rem .42rem; }
+.attendee-venue-link { font-size: .875rem; margin-inline-start: .25rem; }
+.attendee-share {
+  min-height: 34px;
+  margin-block-start: .35rem;
+  padding: .25rem .58rem;
+  border: 1px solid #bd8f7d;
+  border-radius: .35rem;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: .8125rem;
+  cursor: pointer;
+}
+.attendee-share:hover { background: #f3e6db; }
+.attendee-share-status { margin-inline-start: .45rem; font-size: .8125rem; }
+.attendee-share-link { display: block; width: min(100%, 34rem); font: inherit; }
+
+@media (max-width: 680px) {
+  .attendee-registration-grid,
+  .attendee-live-grid { grid-template-columns: minmax(0, 1fr); }
+  .attendee-day-picker {
+    position: sticky;
+    top: var(--masthead-height, 0px);
+    z-index: 9;
+    background: #fbf6ef;
+    border-block-end: 1px solid var(--line);
+    padding-block: .35rem;
+  }
+  .editorial .attendee-day-picker .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .3rem;
+    margin: 0;
+    padding: 0;
+  }
+  .editorial .attendee-day-picker .tabs button { min-height: 44px; padding: .22rem .15rem; font-size: .75rem; }
+  .attendee-tab-date { display: block; }
+  .editorial .day :is(.event[id], h2) { scroll-margin-top: calc(var(--masthead-height, 0px) + 4.6rem); }
+  .attendee-share { min-height: 40px; }
+}
+
 @media print {
   .parallel-programme-block { background: none; padding: 0; border: 0; }
   .parallel-programme-heading { break-after: avoid; }
@@ -168,5 +288,11 @@
   .parallel-programme-grid > .event { margin-bottom: .5rem; break-inside: avoid; }
   .parallel-overlaps,
   .footer .site-visit-counter:not([hidden]),
-  .parallel-presentations > summary { display: none; }
+  .parallel-presentations > summary,
+  .attendee-day-picker,
+  .attendee-live,
+  .attendee-share,
+  .attendee-share-link,
+  .attendee-share-status,
+  .attendee-venue-link { display: none !important; }
 }
