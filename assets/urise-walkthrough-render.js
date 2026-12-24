@@ -196,6 +196,8 @@ export function createRenderer(canvas) {
       if (stop.id === goal?.id || stop.id === 'dinner') continue;
       showLabel(stop,labelPoint(stop),false);
     }
+    const [x,y] = project(player.x,player.z);
+    return {x:Math.max(41,Math.min(width-41,x)),y:y+9};
   }
 
   function targetAt(event) {

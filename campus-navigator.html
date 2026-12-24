@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Walk through the URISE 2027 campus and explore the Arena exhibition, workshops, stalls and photo booth.">
   <title>Virtual Campus | URISE 2027</title>
-  <link rel="stylesheet" href="assets/urise-walkthrough.css">
-  <script type="module" src="assets/urise-walkthrough.js"></script>
+  <link rel="stylesheet" href="assets/urise-walkthrough.css?v=2">
+  <script type="module" src="assets/urise-walkthrough.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#wayfinding">Skip to the venue guide</a>
@@ -38,6 +38,7 @@
         <div class="stage">
           <canvas id="campus" tabindex="0" aria-label="Walkable campus and Arena model" aria-describedby="controls-help"></canvas>
           <div class="world-badge" id="location-label">South Faculty Gate</div>
+          <span class="avatar-label" id="avatar-label" hidden>Participant</span>
           <div class="dpad" aria-label="Walking controls" role="group">
             <button class="up" type="button" data-direction="up" aria-label="Walk up">↑</button>
             <button class="left" type="button" data-direction="left" aria-label="Walk left">←</button>

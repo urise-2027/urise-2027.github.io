@@ -1,11 +1,13 @@
 import { worlds, itineraries } from './urise-walkthrough-map.js';
-import { createRenderer } from './urise-walkthrough-render.js';
+import { createRenderer } from './urise-walkthrough-render.js?v=2';
 
 const byId = id => document.getElementById(id);
 const canvas = byId('campus');
 const renderer = createRenderer(canvas);
 const picker = byId('destination');
 const status = byId('walk-status');
+const avatarLabel = byId('avatar-label');
+const roleLabels = { participant:'Participant', presenter:'Presenter', exhibitor:'Exhibitor' };
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const pressed = new Map();
 const directions = {
@@ -88,7 +90,11 @@ function planRoute(point) {
 }
 
 function render() {
-  renderer?.draw(world(),player,path,selected,path.length > 0 || pressed.size > 0);
+  const anchor = renderer?.draw(world(),player,path,selected,path.length > 0 || pressed.size > 0);
+  if (!anchor) return;
+  avatarLabel.style.left = `${anchor.x}px`;
+  avatarLabel.style.top = `${anchor.y}px`;
+  avatarLabel.hidden = false;
 }
 
 function animate(now) {
@@ -246,6 +252,8 @@ function reset() {
 }
 
 function renderRoles() {
+  avatarLabel.textContent = roleLabels[role];
+  avatarLabel.dataset.role = role;
   for (const button of byId('roles').querySelectorAll('button')) {
     button.setAttribute('aria-pressed',String(button.dataset.role === role));
   }

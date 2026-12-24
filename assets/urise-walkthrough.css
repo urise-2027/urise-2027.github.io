@@ -46,6 +46,36 @@ h1, h2, h3, p { margin: 0 0 .5rem; }
 #campus { display: block; width: 100%; height: clamp(25rem, 47vw, 39rem); touch-action: none; }
 #campus:focus-visible { outline-color: #f9cb7a; outline-offset: -4px; }
 .world-badge { position: absolute; top: .6rem; left: .65rem; padding: .32rem .58rem; color: #edf3e3; background: #122a24e8; border: 1px solid #7da292; border-radius: .35rem; font-size: .78rem; pointer-events: none; }
+.avatar-label {
+  position: absolute;
+  z-index: 1;
+  min-width: 4.5rem;
+  padding: .16rem .38rem;
+  border: 1px solid #563d23;
+  border-radius: .28rem;
+  background: #fff2cc;
+  color: #26312c;
+  font-size: .72rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.avatar-label::before {
+  content: "";
+  position: absolute;
+  top: -.29rem;
+  left: calc(50% - .25rem);
+  width: .5rem;
+  height: .5rem;
+  transform: rotate(45deg);
+  border-block-start: 1px solid #563d23;
+  border-inline-start: 1px solid #563d23;
+  background: inherit;
+}
+.avatar-label[data-role="presenter"] { background: #d9ebff; }
+.avatar-label[data-role="exhibitor"] { background: #f6d9e8; }
 .dpad { position: absolute; left: .65rem; bottom: .58rem; display: grid; grid-template-columns: repeat(3, 42px); gap: .2rem; }
 .dpad button { padding: 0; width: 42px; height: 42px; border: 1px solid #7e9c90; color: white; border-radius: .3rem; background: #133228ee; font-size: 1.13rem; font-weight: 700; touch-action: none; }
 .dpad button:hover, .dpad button:active { background: #366454; }
