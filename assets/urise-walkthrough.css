@@ -16,8 +16,8 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid #ae5c21; outline-offset: 3px; }
 h1, h2, h3, p { margin: 0 0 .5rem; }
 .wrap { width: min(100% - 2.5rem, 87rem); margin-inline: auto; }
-.skip { position: fixed; z-index: 3; top: .5rem; left: .5rem; padding: .6rem; background: var(--white); transform: translateY(-200%); }
-.skip:focus { transform: none; }
+.skip { position: fixed; z-index: 3; top: .5rem; left: .5rem; padding: .6rem; background: var(--white); clip-path: inset(50%); }
+.skip:focus { clip-path: none; }
 .masthead { background: #14342f; color: #fff; }
 .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 56px; }
 .masthead nav { display: flex; gap: .85rem; flex-wrap: wrap; }
