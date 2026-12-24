@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find your entrance and venue for URISE 2027 and explore UMT Lahore in the VIVERSE campus simulator.">
+  <title>Campus Navigator | URISE 2027</title>
+  <link rel="stylesheet" href="assets/campus-navigator.css">
+  <script src="assets/campus-navigator.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="identity" href="./#programme">URISE 2027 · UMT Lahore</a>
+      <a href="./#information">Plan Your Visit</a>
+    </div>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <img src="assets/umt-lahore-main-campus.jpg" alt="" width="1280" height="485" fetchpriority="high">
+    <div class="wrap">
+      <p class="event-date">4–7 January 2027 · Lahore</p>
+      <h1 id="page-title">Campus Navigator</h1>
+      <p class="intro">Rehearse your arrival from South Faculty Gate, find your symposium venue and explore UMT in 3D.</p>
+    </div>
+  </section>
+  <main class="wrap">
+    <div class="quick-links">
+      <a class="action primary" href="https://www.viverse.com/tuGbiMa" target="_blank" rel="noopener">Open 3D campus on VIVERSE <span aria-hidden="true">↗</span></a>
+      <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=UMT%20Arena%2C%20C-II%20Johar%20Town%2C%20Lahore" target="_blank" rel="noopener">Directions to UMT Arena <span aria-hidden="true">↗</span></a>
+    </div>
+    <noscript>
+      <p>Enter through <strong>South Faculty Gate</strong>. On arrival, ask symposium staff where to check in and follow the venue on your programme listing.</p>
+      <p><a href="./#venue-guide">Browse symposium venues</a> or <a href="./#programme">view the programme</a>.</p>
+    </noscript>
+    <div class="simulator" id="navigator" hidden>
+      <section class="card" aria-labelledby="destinations-title">
+        <h2 id="destinations-title">Choose a venue</h2>
+        <div class="destination-list" id="destinations" role="group" aria-labelledby="destinations-title"></div>
+      </section>
+      <section class="card" id="walkthrough" aria-labelledby="walkthrough-title">
+        <h2 id="walkthrough-title">Arrival rehearsal</h2>
+        <ol class="stage-list" aria-label="Arrival steps">
+          <li><button type="button" data-stage="0">1. Entrance</button></li>
+          <li><button type="button" data-stage="1">2. Check-in</button></li>
+          <li><button type="button" data-stage="2">3. Venue</button></li>
+        </ol>
+        <div class="current-step" aria-live="polite" aria-atomic="true">
+          <h3 id="step-title"></h3>
+          <p id="step-description"></p>
+        </div>
+        <div class="controls">
+          <button class="action" type="button" id="previous">Back</button>
+          <button class="action primary" type="button" id="next">Next step</button>
+        </div>
+        <a class="context-link" id="venue-programme" href="./#programme">See the venue in the programme</a>
+      </section>
+    </div>
+    <p class="support">For walking directions inside campus or accessibility assistance, ask an usher or <a href="./#contact">contact the URISE team</a>.</p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>University of Management and Technology, C-II Johar Town, Lahore.</p>
+      <p>3D campus by Tierop on VIVERSE · <a href="https://commons.wikimedia.org/wiki/File:UMT_Main_Campus.jpg">Campus photo by Zahid9910, Wikimedia Commons</a></p>
+    </div>
+  </footer>
+</body>
+</html>
