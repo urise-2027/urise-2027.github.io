@@ -225,7 +225,7 @@
       const groups = new Map();
       for (const item of list.children) {
         const name = item.textContent.trim().replace(/\s+/g, ' ');
-        const role = assignments[name] ?? volunteerData.teams[name] ?? 'Support';
+        const role = item.dataset.volunteerRole ?? assignments[name] ?? volunteerData.teams[name] ?? 'Support';
         const members = groups.get(role) ?? [];
         members.push(name);
         groups.set(role, members);
