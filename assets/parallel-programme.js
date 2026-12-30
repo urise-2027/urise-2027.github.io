@@ -114,7 +114,7 @@
     "day-2|Featured Panel · Preserving/Reviving Pakistan's Oral Heritage": {
       "Muhammad Tariq Saeed": "RC"
     },
-    "day-2|Featured Talk · Languages of Memory: Literature, Cultural Identity and the Pashtun Imagination": {
+    "day-2|Featured Talk · Languages of Memory: Literature, Cultural Identity and Pashtun Imagination": {
       "Maira Amjad": "RC"
     },
     "day-2|Keynote · Surviving AI: Lessons from Folk Literature": {
